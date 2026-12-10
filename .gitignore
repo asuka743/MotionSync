@@ -1,0 +1,52 @@
+
+# Unity generated folders
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build/
+/Builds/
+/MemoryCaptures/
+
+# IDE generated files
+/.vs/
+/.vscode/
+*.csproj
+*.sln
+*.user
+*.suo
+
+# Python virtual environments
+/.venv/
+/.venv-1/
+/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Development backups
+/Python/Archive/
+/README1210.md
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local configuration
+.env
+.env.local
+
+# Legacy Arduino folder
+/ardiuno/
+
+# Archived development documents
+/Documents/Archive/
+
+# Private notes and backups
+/READMEbackup_1210.md
+/Documents/DevelopmentLogbackup_1210.md
+/Documents/面接用

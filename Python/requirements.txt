@@ -1,0 +1,16 @@
+
+# MotionSync
+# Python 3.12.10
+
+# Motion tracking
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
+protobuf==4.25.9
+
+# Data analysis and visualization
+matplotlib==3.10.1
+pandas==2.2.3
+
+# Robot serial communication
+pyserial==3.5
