@@ -14,6 +14,8 @@ UDP通信、Unityによるアバター制御を組み合わせています。
 モーションキャプチャー専用機器を使用せず、
 身近な機材でキャラクターの動きを再現することを目的としています。
 
+https://youtu.be/0C368ZXa5lw
+
 ## 制作動機 / Motivation
 
 アニメや漫画などの創作世界への憧れを原点に、アバターを通して自分の動きや個性を表現できる技術に関心を持ち、制作を開始しました。大学で学んだ工学的な知識を活かし、身近なWebカメラでバーチャル表現を楽しめる可能性を探っています。自作キャラクターが自分の動きに連動する体験を通して、モーションキャプチャーの基礎技術を学びました。
@@ -324,3 +326,110 @@ MotionSyncの応用検討および実機動作検証のため、
 
 他のチームメンバーが作成したソースコードは
 含まれていません。
+
+## Real-time Robot Control
+
+MotionSyncの応用開発として、Webカメラによる
+ジェスチャー認識と四足歩行ロボットの制御を連携させた。
+
+Unity上の3Dアバターと実機ロボットを
+リアルタイムに同時制御できることを確認した。
+
+### Demo Video
+
+[3D Avatar & Robot Control Demo](https://youtu.be/uqvUCALLE_4)
+
+### System Architecture
+
+Web Camera
+    ↓
+MotionSync (Python / MediaPipe)
+    ├─ UDP → Unity → 3D Avatar
+    └─ USB Serial → Arduino Uno
+                      ↓
+                    PCA9685
+                      ↓
+                Quadruped Robot
+
+### Gesture Mapping
+
+| Gesture | Command | Robot Action |
+| --- | --- | --- |
+| Fist | FORWARD | 対角前進歩行 |
+| Open Hand | STOP | 歩行停止 |
+| Peace | BACKWARD | 対角後進歩行 |
+
+### Hardware
+
+- Arduino Uno
+- PCA9685
+- サーボモータ8個
+- 四足歩行ロボット（4脚×2自由度）
+
+### Communication
+
+- USB Serial: 115200 bps
+- Command Interval: 100 ms（設定値）
+- Communication Timeout: 500 ms（設定値）
+
+### Technical Improvements
+
+- サーボモータの個別キャリブレーション
+- 1脚ずつの歩行および対角歩行の実装
+- 接地時の押し付け動作による歩行改善
+- ジェスチャー判定閾値の調整
+- 待機状態における最大0.8秒の判定猶予
+- キー入力による操作許可機能
+- 認識消失・通信途絶時の停止処理の実装
+
+### Robot Demo Setup
+
+1. Arduino/MotionSync_Quadruped/
+   MotionSync_Quadruped.ino をArduino Unoに書き込む。
+2. Python/motionsync_sender_robot.py の
+   ROBOT_PORTを使用環境に合わせて設定する。
+3. Arduino IDEのシリアルモニタを閉じる。
+4. motionsync_sender_robot.py を実行する。
+5. パーの状態でCキーを押して校正する。
+6. パーの状態でRキーを押して操作を許可する。
+7. グー・パー・ピースでロボットを操作する。
+
+停止後に歩行を再開する場合は、
+パーの状態で再度Rキーを押す。
+
+Spaceキーで停止、Qキーで終了する。
+
+### Verification Results
+
+- ジェスチャーによる実機前進：成功
+- ジェスチャーによる実機後進：成功
+- ジェスチャーによる歩行停止：成功
+- 停止後の再操作：成功
+- 3Dアバターと実機の同時制御：成功
+
+通信途絶時の停止処理は実装済みであるが、
+停止時間の定量的な評価は今後の課題とする。
+
+### Limitations
+
+- 左右旋回のジェスチャー連携は未実装。
+- 実機での階段昇降は未検証。
+- サーボの位置・姿勢フィードバック制御は未実装。
+- USB切断後の自動再接続には未対応。
+- 実機検証は開発環境で実施した。
+
+### Safety Notes
+
+実機動作の確認は、機体を支持した状態から開始する。
+停止時にはPWM出力を解除するため、
+機体の姿勢を維持できない場合がある。
+
+外部サーボ電源をすぐに遮断できる環境で使用する。
+
+### Collaboration
+
+四足歩行ロボットの機体は、
+九州工業大学とKMUTNBの国際PBLにおける共同制作物である。
+
+MotionSyncとのジェスチャー連携は、
+個人制作であるMotionSyncの応用開発として取り組んだ。

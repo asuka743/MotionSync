@@ -20,8 +20,8 @@ const int HARD_MAX_US = 2000;
 
 // シリアルモニタから変更可能
 int moveTime = 400;
-int stridePercent = 20;
-int liftPercent = 20;
+int stridePercent = 50;
+int liftPercent = 80;
 
 
 // =====================================
@@ -37,15 +37,12 @@ const int H_CH[4] = {6, 7, 10, 11};
 // 垂直サーボの設定
 // =====================================
 
-int V_UP[4]     = {2000, 1550, 1850, 1850};
-int V_CENTER[4] = {1650, 1600, 1550, 1550};
-int V_DOWN[4]   = {1500, 1620, 1400, 1400};
+int V_UP[4]     = {2000, 1000, 1000, 1850};
+int V_CENTER[4] = {1660, 1500, 1550, 1400};
+int V_DOWN[4]   = {1000, 2000, 1850, 1400};
 
-// true : パルス増加で上向き
-// false: パルス増加で下向き
-// CH14は仮設定
 const bool V_POSITIVE_UP[4] = {
-    true, false, true, true
+    true, false, false, true
 };
 
 
@@ -53,14 +50,12 @@ const bool V_POSITIVE_UP[4] = {
 // 水平サーボの設定
 // =====================================
 
-int H_FRONT[4]  = {2000, 1700, 1000, 1350};
+int H_FRONT[4]  = {2000, 1700, 1000, 2000};
 int H_CENTER[4] = {1500, 1500, 1425, 1500};
-int H_BACK[4]   = {1300, 1200, 1650, 2000};
+int H_BACK[4]   = {1300, 1200, 1650, 1350};
 
-// true : パルス増加で前方
-// false: パルス増加で後方
 const bool H_POSITIVE_FRONT[4] = {
-    true, true, false, false
+    true, true, false, true
 };
 
 
@@ -330,7 +325,7 @@ bool walkLeg(int leg, bool forward)
     }
 
     // STEP 3：脚を下ろす
-    targetV[leg] = getDown(leg);
+    targetV[leg] = V_CENTER[leg];
 
     if (!moveSmooth(
         targetV, targetH, moveTime))
